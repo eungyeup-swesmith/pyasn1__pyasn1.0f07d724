@@ -63,11 +63,11 @@ class SubstrateUnderrunError(PyAsn1Error):
     """
 
 
-class EndOfStreamError(SubstrateUnderrunError):
+class EndOfStreamError(Exception):
     """ASN.1 data structure deserialization error
 
     The `EndOfStreamError` exception indicates the condition of the input
-    stream has been closed.
+    stream is closed.
     """
 
 
