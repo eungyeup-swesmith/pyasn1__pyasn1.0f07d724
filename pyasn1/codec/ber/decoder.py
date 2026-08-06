@@ -185,7 +185,7 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
         if chunk:
             raise error.PyAsn1Error('Empty BIT STRING substrate')
 
-        if tagSet[0].tagFormat == tag.tagFormatSimple:  # XXX what tag to check?
+        if tagSet[0].tagFormat == tag.tagFormatSimple:
 
             for trailingBits in readFromStream(substrate, 1, options):
                 if isinstance(trailingBits, SubstrateUnderrunError):
@@ -197,7 +197,7 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
                     'Trailing bits overflow %s' % trailingBits
                 )
 
-            for chunk in readFromStream(substrate, length - 1, options):
+            for chunk in readFromStream(substrate, length, options):
                 if isinstance(chunk, SubstrateUnderrunError):
                     yield chunk
 
@@ -215,7 +215,6 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
         if LOG:
             LOG('assembling constructed serialization')
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
 
         bitString = self.protoComponent.fromOctetString(b'', internalFormat=True)
