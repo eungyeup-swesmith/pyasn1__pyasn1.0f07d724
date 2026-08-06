@@ -118,6 +118,7 @@ class RawPayloadDecoder(AbstractSimplePayloadDecoder):
                     allowEoo=True, **options):
 
                 if value is eoo.endOfOctets:
+                    yield value
                     return
 
                 yield value
