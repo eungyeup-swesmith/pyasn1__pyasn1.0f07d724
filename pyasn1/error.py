@@ -55,7 +55,7 @@ class ValueConstraintError(PyAsn1Error):
     """
 
 
-class SubstrateUnderrunError(PyAsn1Error):
+class SubstrateUnderrunError(Exception):
     """ASN.1 data structure deserialization error
 
     The `SubstrateUnderrunError` exception indicates insufficient serialised
