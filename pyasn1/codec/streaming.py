@@ -34,8 +34,7 @@ class CachingStreamWrapper(io.IOBase):
         return True
 
     def seek(self, n=-1, whence=os.SEEK_SET):
-        # Note that this not safe for seeking forward.
-        return self._cache.seek(n, whence)
+        return self._cache.seek(n, os.SEEK_CUR if whence == os.SEEK_SET else whence)
 
     def read(self, n=-1):
         read_from_cache = self._cache.read(n)
