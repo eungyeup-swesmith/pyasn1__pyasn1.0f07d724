@@ -350,12 +350,11 @@ class OctetStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
             return
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
 
         header = b''
 
-        while True:  # loop over fragments
+        while True:
 
             for component in decodeFun(
                     substrate, self.protoComponent, substrateFun=substrateFun,
@@ -370,7 +369,7 @@ class OctetStringPayloadDecoder(AbstractSimplePayloadDecoder):
             if component is eoo.endOfOctets:
                 break
 
-            header += component
+            header += component[1:]
 
         yield self._createComponent(asn1Spec, tagSet, header, **options)
 
