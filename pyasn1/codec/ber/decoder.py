@@ -97,7 +97,7 @@ class RawPayloadDecoder(AbstractSimplePayloadDecoder):
 
             return
 
-        for value in decodeFun(substrate, asn1Spec, tagSet, length, **options):
+        for value in decodeFun(substrate, asn1Spec, None, length, **options):
             yield value
 
     def indefLenValueDecoder(self, substrate, asn1Spec,
