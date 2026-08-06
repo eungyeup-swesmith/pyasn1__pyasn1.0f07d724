@@ -421,10 +421,9 @@ class ObjectIdentifierPayloadDecoder(AbstractSimplePayloadDecoder):
         while index < substrateLen:
             subId = chunk[index]
             index += 1
-            if subId < 128:
+            if subId <= 128:
                 oid += (subId,)
             elif subId > 128:
-                # Construct subid from a number of octets
                 nextSubId = subId
                 subId = 0
                 while nextSubId >= 128:
@@ -437,13 +436,8 @@ class ObjectIdentifierPayloadDecoder(AbstractSimplePayloadDecoder):
                     index += 1
                 oid += ((subId << 7) + nextSubId,)
             elif subId == 128:
-                # ASN.1 spec forbids leading zeros (0x80) in OID
-                # encoding, tolerating it opens a vulnerability. See
-                # https://www.esat.kuleuven.be/cosic/publications/article-1432.pdf
-                # page 7
                 raise error.PyAsn1Error('Invalid octet 0x80 in OID encoding')
 
-        # Decode two leading arcs
         if 0 <= oid[0] <= 39:
             oid = (0,) + oid
         elif 40 <= oid[0] <= 79:
