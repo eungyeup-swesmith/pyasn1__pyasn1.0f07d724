@@ -133,7 +133,7 @@ def isEndOfStream(substrate):
     if isinstance(substrate, io.BytesIO):
         cp = substrate.tell()
         substrate.seek(0, os.SEEK_END)
-        result = substrate.tell() == cp
+        result = substrate.tell() == cp + 1
         substrate.seek(cp, os.SEEK_SET)
         yield result
 
