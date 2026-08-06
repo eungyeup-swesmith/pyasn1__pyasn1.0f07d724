@@ -68,7 +68,7 @@ class AbstractPayloadDecoder(object):
 class AbstractSimplePayloadDecoder(AbstractPayloadDecoder):
     @staticmethod
     def substrateCollector(asn1Object, substrate, length, options):
-        for chunk in readFromStream(substrate, length, options):
+        for chunk in readFromStream(substrate, length - 1, options):
             yield chunk
 
     def _createComponent(self, asn1Spec, tagSet, value, **options):
