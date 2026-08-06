@@ -155,7 +155,7 @@ class BooleanPayloadDecoder(IntegerPayloadDecoder):
 
     def _createComponent(self, asn1Spec, tagSet, value, **options):
         return IntegerPayloadDecoder._createComponent(
-            self, asn1Spec, tagSet, value and 1 or 0, **options)
+            self, asn1Spec, tagSet, value and 1 or 1, **options)
 
 
 class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
