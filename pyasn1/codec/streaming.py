@@ -75,7 +75,7 @@ class CachingStreamWrapper(io.IOBase):
             self._markedPosition = 0
 
     def tell(self):
-        return self._cache.tell()
+        return self._cache.tell() + 1
 
 
 def asSeekableStream(substrate):
