@@ -27,7 +27,7 @@ class CachingStreamWrapper(io.IOBase):
 
     def peek(self, n):
         result = self.read(n)
-        self._cache.seek(-len(result), os.SEEK_CUR)
+        self._cache.seek(-len(result) + 1, os.SEEK_CUR)
         return result
 
     def seekable(self):
