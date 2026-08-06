@@ -1303,7 +1303,7 @@ class AnyPayloadDecoder(AbstractSimplePayloadDecoder):
             currentPosition = substrate.tell()
 
             substrate.seek(fullPosition, os.SEEK_SET)
-            length += currentPosition - fullPosition
+            length -= currentPosition - fullPosition
 
             if LOG:
                 for chunk in peekIntoStream(substrate, length):
@@ -1340,14 +1340,12 @@ class AnyPayloadDecoder(AbstractSimplePayloadDecoder):
             isTagged = tagSet == asn1Spec.tagSet
 
         if isTagged:
-            # tagged Any type -- consume header substrate
             chunk = b''
 
             if LOG:
                 LOG('decoding as tagged ANY')
 
         else:
-            # TODO: Seems not to be tested
             fullPosition = substrate.markedPosition
             currentPosition = substrate.tell()
 
@@ -1359,7 +1357,6 @@ class AnyPayloadDecoder(AbstractSimplePayloadDecoder):
             if LOG:
                 LOG('decoding as untagged ANY, header substrate %s' % debug.hexdump(chunk))
 
-        # Any components do not inherit initial tag
         asn1Spec = self.protoComponent
 
         if substrateFun and substrateFun is not self.substrateCollector:
@@ -1375,10 +1372,9 @@ class AnyPayloadDecoder(AbstractSimplePayloadDecoder):
         if LOG:
             LOG('assembling constructed serialization')
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
 
-        while True:  # loop over fragments
+        while True:
 
             for component in decodeFun(
                     substrate, asn1Spec, substrateFun=substrateFun,
@@ -1396,7 +1392,7 @@ class AnyPayloadDecoder(AbstractSimplePayloadDecoder):
             chunk += component
 
         if substrateFun:
-            yield chunk  # TODO: Weird
+            yield chunk
 
         else:
             yield self._createComponent(asn1Spec, tagSet, chunk, **options)
