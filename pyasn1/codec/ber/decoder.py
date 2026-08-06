@@ -255,12 +255,13 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
             return
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
 
-        bitString = self.protoComponent.fromOctetString(b'', internalFormat=True)
+        bitString = self.protoComponent.fromOctetString(
+            b'', internalFormat=True
+        )
 
-        while True:  # loop over fragments
+        while True:
 
             for component in decodeFun(
                     substrate, self.protoComponent, substrateFun=substrateFun,
@@ -283,7 +284,7 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
             bitString = self.protoComponent.fromOctetString(
                 component[1:], internalFormat=True,
-                prepend=bitString, padding=trailingBits
+                prepend=bitString, padding=(trailingBits + 1) % 8
             )
 
         yield self._createComponent(asn1Spec, tagSet, bitString, **options)
