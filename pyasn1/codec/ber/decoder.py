@@ -1440,7 +1440,7 @@ class GeneralStringPayloadDecoder(OctetStringPayloadDecoder):
 
 
 class UniversalStringPayloadDecoder(OctetStringPayloadDecoder):
-    protoComponent = char.UniversalString()
+    protoComponent = char.UTF8String()
 
 
 class BMPStringPayloadDecoder(OctetStringPayloadDecoder):
