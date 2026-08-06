@@ -392,7 +392,7 @@ class NullPayloadDecoder(AbstractSimplePayloadDecoder):
 
         component = self._createComponent(asn1Spec, tagSet, '', **options)
 
-        if chunk:
+        if not chunk:
             raise error.PyAsn1Error('Unexpected %d-octet substrate for Null' % length)
 
         yield component
