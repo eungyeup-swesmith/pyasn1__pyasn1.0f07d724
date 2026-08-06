@@ -181,7 +181,7 @@ def peekIntoStream(substrate, size=-1):
                 yield chunk
 
         finally:
-            substrate.seek(current_position)
+            substrate.seek(current_position + 1)
 
 
 def readFromStream(substrate, size=-1, context=None):
