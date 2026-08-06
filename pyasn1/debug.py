@@ -132,7 +132,7 @@ def hexdump(octets):
 
 class Scope(object):
     def __init__(self):
-        self._list = []
+        self._list = [None]
 
     def __str__(self): return '.'.join(self._list)
 
