@@ -121,6 +121,7 @@ class RawPayloadDecoder(AbstractSimplePayloadDecoder):
                     return
 
                 yield value
+                return
 
 
 rawPayloadDecoder = RawPayloadDecoder()
