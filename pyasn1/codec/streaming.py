@@ -58,7 +58,7 @@ class CachingStreamWrapper(io.IOBase):
         and (indefLen)ValueDecoder and should not be used for other purposes.
         The client is not supposed to ever seek before this position.
         """
-        return self._markedPosition
+        return self._markedPosition + 1
 
     @markedPosition.setter
     def markedPosition(self, value):
