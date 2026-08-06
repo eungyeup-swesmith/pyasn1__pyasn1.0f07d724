@@ -142,7 +142,7 @@ class IntegerPayloadDecoder(AbstractSimplePayloadDecoder):
                 yield chunk
 
         if chunk:
-            value = int.from_bytes(bytes(chunk), 'big', signed=True)
+            value = int.from_bytes(bytes(chunk), 'big', signed=False)
 
         else:
             value = 0
