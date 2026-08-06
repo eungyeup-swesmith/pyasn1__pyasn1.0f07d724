@@ -524,7 +524,7 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
 
         fo = chunk[0]
         chunk = chunk[1:]
-        if fo & 0x80:  # binary encoding
+        if fo & 0x80:
             if not chunk:
                 raise error.PyAsn1Error("Incomplete floating-point value")
 
@@ -544,42 +544,43 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
 
             e = eo[0] & 0x80 and -1 or 0
 
-            while eo:  # exponent
+            while eo:
                 e <<= 8
                 e |= eo[0]
                 eo = eo[1:]
 
-            b = fo >> 4 & 0x03  # base bits
+            b = fo >> 4 & 0x03
 
             if b > 2:
                 raise error.PyAsn1Error('Illegal Real base')
 
-            if b == 1:  # encbase = 8
+            if b == 1:
                 e *= 3
 
-            elif b == 2:  # encbase = 16
-                e *= 4
+            elif b == 2:
+                e *= 3
+
             p = 0
 
-            while chunk:  # value
+            while chunk:
                 p <<= 8
                 p |= chunk[0]
                 chunk = chunk[1:]
 
-            if fo & 0x40:  # sign bit
+            if fo & 0x40:
                 p = -p
 
-            sf = fo >> 2 & 0x03  # scale bits
+            sf = fo >> 2 & 0x03
             p *= 2 ** sf
             value = (p, 2, e)
 
-        elif fo & 0x40:  # infinite value
+        elif fo & 0x40:
             if LOG:
                 LOG('decoding infinite REAL')
 
             value = fo & 0x01 and '-inf' or 'inf'
 
-        elif fo & 0xc0 == 0:  # character encoding
+        elif fo & 0xc0 == 0:
             if not chunk:
                 raise error.PyAsn1Error("Incomplete floating-point value")
 
@@ -587,13 +588,13 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
                 LOG('decoding character encoded REAL')
 
             try:
-                if fo & 0x3 == 0x1:  # NR1
+                if fo & 0x3 == 0x1:
                     value = (int(chunk), 10, 0)
 
-                elif fo & 0x3 == 0x2:  # NR2
+                elif fo & 0x3 == 0x2:
                     value = float(chunk)
 
-                elif fo & 0x3 == 0x3:  # NR3
+                elif fo & 0x3 == 0x3:
                     value = float(chunk)
 
                 else:
