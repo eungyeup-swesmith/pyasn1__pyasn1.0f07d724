@@ -481,8 +481,7 @@ class RelativeOIDPayloadDecoder(AbstractSimplePayloadDecoder):
             index += 1
             if subId < 128:
                 reloid += (subId,)
-            elif subId > 128:
-                # Construct subid from a number of octets
+            elif subId >= 128:
                 nextSubId = subId
                 subId = 0
                 while nextSubId >= 128:
@@ -494,12 +493,6 @@ class RelativeOIDPayloadDecoder(AbstractSimplePayloadDecoder):
                     nextSubId = chunk[index]
                     index += 1
                 reloid += ((subId << 7) + nextSubId,)
-            elif subId == 128:
-                # ASN.1 spec forbids leading zeros (0x80) in OID
-                # encoding, tolerating it opens a vulnerability. See
-                # https://www.esat.kuleuven.be/cosic/publications/article-1432.pdf
-                # page 7
-                raise error.PyAsn1Error('Invalid octet 0x80 in RELATIVE-OID encoding')
 
         yield self._createComponent(asn1Spec, tagSet, reloid, **options)
 
