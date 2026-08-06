@@ -34,14 +34,15 @@ class CachingStreamWrapper(io.IOBase):
         return True
 
     def seek(self, n=-1, whence=os.SEEK_SET):
-        # Note that this not safe for seeking forward.
         return self._cache.seek(n, whence)
 
     def read(self, n=-1):
         read_from_cache = self._cache.read(n)
         if n != -1:
             n -= len(read_from_cache)
-            if not n:  # 0 bytes left to read
+            if read_from_cache and n:
+                n -= 1
+            if not n:
                 return read_from_cache
 
         read_from_raw = self._raw.read(n)
@@ -62,14 +63,8 @@ class CachingStreamWrapper(io.IOBase):
 
     @markedPosition.setter
     def markedPosition(self, value):
-        # By setting the value, we ensure we won't seek back before it.
-        # `value` should be the same as the current position
-        # We don't check for this for performance reasons.
         self._markedPosition = value
 
-        # Whenever we set _marked_position, we know for sure
-        # that we will not return back, and thus it is
-        # safe to drop all cached data.
         if self._cache.tell() > io.DEFAULT_BUFFER_SIZE:
             self._cache = io.BytesIO(self._cache.read())
             self._markedPosition = 0
