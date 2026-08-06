@@ -305,7 +305,7 @@ class OctetStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
             return
 
-        if tagSet[0].tagFormat == tag.tagFormatSimple:  # XXX what tag to check?
+        if tagSet[0].tagFormat == tag.tagFormatSimple:
             for chunk in readFromStream(substrate, length, options):
                 if isinstance(chunk, SubstrateUnderrunError):
                     yield chunk
@@ -315,19 +315,17 @@ class OctetStringPayloadDecoder(AbstractSimplePayloadDecoder):
             return
 
         if not self.supportConstructedForm:
-            raise error.PyAsn1Error('Constructed encoding form prohibited at %s' % self.__class__.__name__)
+            raise error.PyAsn1Error(
+                'Constructed encoding form prohibited at %s' % self.__class__.__name__)
 
         if LOG:
             LOG('assembling constructed serialization')
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
-
         header = b''
 
         original_position = substrate.tell()
-        # head = popSubstream(substrate, length)
-        while substrate.tell() - original_position < length:
+        while substrate.tell() - original_position <= length:
             for component in decodeFun(
                     substrate, self.protoComponent, substrateFun=substrateFun,
                     **options):
@@ -350,13 +348,10 @@ class OctetStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
             return
 
-        # All inner fragments are of the same type, treat them as octet string
         substrateFun = self.substrateCollector
-
         header = b''
 
-        while True:  # loop over fragments
-
+        while True:
             for component in decodeFun(
                     substrate, self.protoComponent, substrateFun=substrateFun,
                     allowEoo=True, **options):
