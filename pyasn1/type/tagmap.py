@@ -42,15 +42,7 @@ class TagMap(object):
                 self.__defaultType is not None and tagSet not in self.__skipTypes)
 
     def __getitem__(self, tagSet):
-        try:
-            return self.__presentTypes[tagSet]
-        except KeyError:
-            if self.__defaultType is None:
-                raise
-            elif tagSet in self.__skipTypes:
-                raise error.PyAsn1Error('Key in negative map')
-            else:
-                return self.__defaultType
+        pass
 
     def __iter__(self):
         return iter(self.__presentTypes)
