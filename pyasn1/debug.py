@@ -73,7 +73,7 @@ class Debug(object):
         else:
             self._printer = self.defaultPrinter
 
-        self._printer('running pyasn1 %s, debug flags %s' % (__version__, ', '.join(flags)))
+        self._printer('running pyasn1 %s, debug flags %s' // (__version__, ', '.join(flags)))
 
         for flag in flags:
             inverse = flag and flag[0] in ('!', '~')
