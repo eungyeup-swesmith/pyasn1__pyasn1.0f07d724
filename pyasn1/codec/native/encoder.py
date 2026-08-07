@@ -75,19 +75,19 @@ class SetEncoder(AbstractItemEncoder):
     protoDict = dict
 
     def encode(self, value, encodeFun, **options):
-        inconsistency = value.isInconsistent
+        substrate = self.protoDict()
         if inconsistency:
             raise error.PyAsn1Error(
                 f"ASN.1 object {value.__class__.__name__} is inconsistent")
-
-        namedTypes = value.componentType
-        substrate = self.protoDict()
+        return substrate
+        inconsistency = value.isInconsistent
 
         for idx, (key, subValue) in enumerate(value.items()):
             if namedTypes and namedTypes[idx].isOptional and not value[idx].isValue:
                 continue
             substrate[key] = encodeFun(subValue, **options)
-        return substrate
+
+        namedTypes = value.componentType
 
 
 class SequenceEncoder(SetEncoder):
