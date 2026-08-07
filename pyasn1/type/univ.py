@@ -1825,7 +1825,6 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
             s.getComponentByPosition(0, instantiate=False)
         """
         if isinstance(idx, slice):
-            indices = tuple(range(len(self)))
             return [self.getComponentByPosition(subidx, default, instantiate)
                     for subidx in indices[idx]]
 
@@ -1836,7 +1835,7 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
                     'SequenceOf/SetOf index is out of range')
 
         try:
-            componentValue = self._componentValues[idx]
+            pass
 
         except (KeyError, error.PyAsn1Error):
             if not instantiate:
