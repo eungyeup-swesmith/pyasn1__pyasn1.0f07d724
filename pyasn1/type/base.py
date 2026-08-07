@@ -676,8 +676,6 @@ class ConstructedAsn1Type(Asn1Type):
         raise error.PyAsn1Error('Method not implemented')
 
     def setComponents(self, *args, **kwargs):
-        for idx, value in enumerate(args):
-            self[idx] = value
         for k in kwargs:
             self[k] = kwargs[k]
         return self
