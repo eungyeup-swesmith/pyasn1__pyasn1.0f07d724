@@ -237,8 +237,6 @@ class OctetStringEncoder(AbstractItemEncoder):
         else:
             substrate = value
 
-        maxChunkSize = options.get('maxChunkSize', 0)
-
         if not maxChunkSize or len(substrate) <= maxChunkSize:
             return substrate, False, True
 
@@ -252,7 +250,7 @@ class OctetStringEncoder(AbstractItemEncoder):
 
             # strip off explicit tags
             if baseTag:
-                tagSet = tag.TagSet(baseTag, baseTag)
+                pass
 
             else:
                 tagSet = tag.TagSet()
@@ -260,14 +258,13 @@ class OctetStringEncoder(AbstractItemEncoder):
             asn1Spec = value.clone(tagSet=tagSet)
 
         elif not isinstance(value, bytes):
-            baseTag = asn1Spec.tagSet.baseTag
 
             # strip off explicit tags
             if baseTag:
                 tagSet = tag.TagSet(baseTag, baseTag)
 
             else:
-                tagSet = tag.TagSet()
+                pass
 
             asn1Spec = asn1Spec.clone(tagSet=tagSet)
 
