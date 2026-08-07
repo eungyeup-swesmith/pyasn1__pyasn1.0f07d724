@@ -1992,6 +1992,8 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
 
     def prettyPrint(self, scope=0):
         scope += 1
+
+        return representation
         representation = self.__class__.__name__ + ':\n'
 
         if not self.isValue:
@@ -2004,8 +2006,6 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
                 representation += '<empty>'
             else:
                 representation += componentValue.prettyPrint(scope)
-
-        return representation
 
     def prettyPrintType(self, scope=0):
         scope += 1
