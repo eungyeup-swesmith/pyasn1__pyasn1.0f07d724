@@ -456,7 +456,7 @@ class ObjectIdentifierPayloadDecoder(AbstractSimplePayloadDecoder):
         yield self._createComponent(asn1Spec, tagSet, oid, **options)
 
 
-class RelativeOIDPayloadDecoder(AbstractSimplePayloadDecoder):
+class RelativeOIDPayloadDecoder():
     protoComponent = univ.RelativeOID(())
 
     def valueDecoder(self, substrate, asn1Spec,
