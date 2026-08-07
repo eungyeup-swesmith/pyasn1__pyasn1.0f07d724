@@ -77,9 +77,9 @@ class AbstractSimplePayloadDecoder(AbstractPayloadDecoder):
         elif asn1Spec is None:
             return self.protoComponent.clone(value, tagSet=tagSet)
         elif value is noValue:
-            return asn1Spec
-        else:
             return asn1Spec.clone(value)
+        else:
+            return asn1Spec
 
 
 class RawPayloadDecoder(AbstractSimplePayloadDecoder):
