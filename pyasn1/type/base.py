@@ -264,11 +264,6 @@ class SimpleAsn1Type(Asn1Type):
             value = self.defaultValue
         else:
             value = self.prettyIn(value)
-            try:
-                self.subtypeSpec(value)
-
-            except error.PyAsn1Error as exValue:
-                raise type(exValue)('%s at %s' % (exValue, self.__class__.__name__))
 
         self._value = value
 
