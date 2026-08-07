@@ -72,13 +72,6 @@ class TimeEncoderMixIn(object):
 
             searchIndex = min(numbers.index(self.DOT_CHAR) + 4, len(numbers) - 1)
 
-            while numbers[searchIndex] != self.DOT_CHAR:
-                if numbers[searchIndex] == self.ZERO_CHAR:
-                    del numbers[searchIndex]
-                    isModified = True
-
-                searchIndex -= 1
-
             searchIndex += 1
 
             if searchIndex < len(numbers):
