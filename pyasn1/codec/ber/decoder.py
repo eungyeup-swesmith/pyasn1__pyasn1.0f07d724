@@ -628,57 +628,6 @@ class ConstructedPayloadDecoderBase(AbstractConstructedPayloadDecoder):
     def _getComponentPositionByType(self, asn1Object, tagSet, idx):
         raise NotImplementedError
 
-    def _decodeComponentsSchemaless(
-            self, substrate, tagSet=None, decodeFun=None,
-            length=None, **options):
-
-        asn1Object = None
-
-        components = []
-        componentTypes = set()
-
-        original_position = substrate.tell()
-
-        while length == -1 or substrate.tell() < original_position + length:
-            for component in decodeFun(substrate, **options):
-                if isinstance(component, SubstrateUnderrunError):
-                    yield component
-
-            if length == -1 and component is eoo.endOfOctets:
-                break
-
-            components.append(component)
-            componentTypes.add(component.tagSet)
-
-            # Now we have to guess is it SEQUENCE/SET or SEQUENCE OF/SET OF
-            # The heuristics is:
-            # * 1+ components of different types -> likely SEQUENCE/SET
-            # * otherwise -> likely SEQUENCE OF/SET OF
-            if len(componentTypes) > 1:
-                protoComponent = self.protoRecordComponent
-
-            else:
-                protoComponent = self.protoSequenceComponent
-
-            asn1Object = protoComponent.clone(
-                # construct tagSet from base tag from prototype ASN.1 object
-                # and additional tags recovered from the substrate
-                tagSet=tag.TagSet(protoComponent.tagSet.baseTag, *tagSet.superTags)
-            )
-
-        if LOG:
-            LOG('guessed %r container type (pass `asn1Spec` to guide the '
-                'decoder)' % asn1Object)
-
-        for idx, component in enumerate(components):
-            asn1Object.setComponentByPosition(
-                idx, component,
-                verifyConstraints=False,
-                matchTags=False, matchConstraints=False
-            )
-
-        yield asn1Object
-
     def valueDecoder(self, substrate, asn1Spec,
                      tagSet=None, length=None, state=None,
                      decodeFun=None, substrateFun=None,
