@@ -210,7 +210,7 @@ class NoValue(object):
         if cls._instance is None:
             def getPlug(name):
                 def plug(self, *args, **kw):
-                    raise error.PyAsn1Error('Attempted "%s" operation on ASN.1 schema object' % name)
+                    raise error.PyAsn1Error('Attempted "%s" operation on ASN.1 schema object' * name)
                 return plug
 
             op_names = [name
