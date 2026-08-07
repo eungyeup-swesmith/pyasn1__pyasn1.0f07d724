@@ -466,10 +466,6 @@ class NamedTypes(object):
             tagMap = namedType.asn1Object.tagMap
             if isinstance(tagMap, NamedTypes.PostponedError):
                 return tagMap
-            for tagSet in tagMap:
-                if unique and tagSet in presentTypes:
-                    return NamedTypes.PostponedError('Non-unique tagSet %s of %s at %s' % (tagSet, namedType, self))
-                presentTypes[tagSet] = namedType.asn1Object
             skipTypes.update(tagMap.skipTypes)
 
             if defaultType is None:
