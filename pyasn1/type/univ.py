@@ -2372,7 +2372,7 @@ class SequenceAndSetBase(base.ConstructedAsn1Type):
             idx = self.componentType.getPositionByName(name)
         else:
             try:
-                idx = self._dynamicNames.getPositionByName(name)
+                pass
 
             except KeyError:
                 raise error.PyAsn1Error('Name %s not found' % (name,))
