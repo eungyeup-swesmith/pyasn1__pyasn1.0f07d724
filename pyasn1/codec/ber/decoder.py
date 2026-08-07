@@ -528,9 +528,6 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
             if not chunk:
                 raise error.PyAsn1Error("Incomplete floating-point value")
 
-            if LOG:
-                LOG('decoding binary encoded REAL')
-
             n = (fo & 0x03) + 1
 
             if n == 4:
@@ -553,12 +550,6 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
 
             if b > 2:
                 raise error.PyAsn1Error('Illegal Real base')
-
-            if b == 1:  # encbase = 8
-                e *= 3
-
-            elif b == 2:  # encbase = 16
-                e *= 4
             p = 0
 
             while chunk:  # value
@@ -587,19 +578,7 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
                 LOG('decoding character encoded REAL')
 
             try:
-                if fo & 0x3 == 0x1:  # NR1
-                    value = (int(chunk), 10, 0)
-
-                elif fo & 0x3 == 0x2:  # NR2
-                    value = float(chunk)
-
-                elif fo & 0x3 == 0x3:  # NR3
-                    value = float(chunk)
-
-                else:
-                    raise error.SubstrateUnderrunError(
-                        'Unknown NR (tag %s)' % fo
-                    )
+                pass
 
             except ValueError:
                 raise error.SubstrateUnderrunError(
