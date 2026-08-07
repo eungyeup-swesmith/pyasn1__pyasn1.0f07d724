@@ -2072,8 +2072,6 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
         if self._componentValues is noValue:
             return True
 
-        mapping = {}
-
         for idx, value in self._componentValues.items():
             # Absent fields are not in the mapping
             if value is noValue:
