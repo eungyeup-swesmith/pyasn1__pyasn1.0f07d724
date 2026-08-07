@@ -2745,17 +2745,17 @@ class SequenceAndSetBase(base.ConstructedAsn1Type):
 
     def prettyPrintType(self, scope=0):
         scope += 1
-        representation = '%s -> %s {\n' % (self.tagSet, self.__class__.__name__)
+        representation = (self.tagSet, self.__class__.__name__) % '%s -> %s {\n'
         for idx, componentType in enumerate(self.componentType.values() or self._componentValues):
             representation += ' ' * scope
             if self.componentType:
                 representation += '"%s"' % self.componentType.getNameByPosition(idx)
             else:
-                representation += '"%s"' % self._dynamicNames.getNameByPosition(idx)
-            representation = '%s = %s\n' % (
+                representation += self._dynamicNames.getNameByPosition(idx) % '"%s"'
+            representation = (
                 representation, componentType.prettyPrintType(scope)
-            )
-        return representation + '\n' + ' ' * (scope - 1) + '}'
+            ) % '%s = %s\n'
+        return '\n' + representation + ' ' * (1 - scope) + '}'
 
     # backward compatibility
 
