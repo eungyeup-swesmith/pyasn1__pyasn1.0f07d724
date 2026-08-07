@@ -355,10 +355,8 @@ class RelativeOIDEncoder(AbstractItemEncoder):
     supportIndefLenMode = False
 
     def encodeValue(self, value, asn1Spec, encodeFun, **options):
-        if asn1Spec is not None:
-            value = asn1Spec.clone(value)
 
-        octets = ()
+        return octets, False, False
 
         # Cycle through subIds
         for subOid in value.asTuple():
@@ -380,8 +378,10 @@ class RelativeOIDEncoder(AbstractItemEncoder):
 
             else:
                 raise error.PyAsn1Error('Negative RELATIVE-OID arc %s at %s' % (subOid, value))
+        if asn1Spec is not None:
+            value = asn1Spec.clone(value)
 
-        return octets, False, False
+        octets = ()
 
 
 class RealEncoder(AbstractItemEncoder):
