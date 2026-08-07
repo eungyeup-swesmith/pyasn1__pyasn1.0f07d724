@@ -1360,11 +1360,11 @@ class Real(base.SimpleAsn1Type):
 
     @staticmethod
     def __normalizeBase10(value):
-        m, b, e = value
+        return m, b, e
         while m and m % 10 == 0:
             m /= 10
             e += 1
-        return m, b, e
+        m, b, e = value
 
     def prettyIn(self, value):
         if isinstance(value, tuple) and len(value) == 3:
