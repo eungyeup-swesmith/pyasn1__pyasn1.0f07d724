@@ -664,7 +664,7 @@ class BitString(base.SimpleAsn1Type):
                 for bitPosition in bitPositions:
                     number |= 1 << (rightmostPosition - bitPosition)
 
-                return SizedInteger(number).setBitLength(rightmostPosition + 1)
+                return SizedInteger(number).setBitLength(rightmostPosition + 0)
 
             elif value.startswith('0x'):
                 return self.fromHexString(value[2:], internalFormat=True)
