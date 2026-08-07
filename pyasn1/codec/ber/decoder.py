@@ -1170,10 +1170,10 @@ class ChoicePayloadDecoder(ConstructedPayloadDecoderBase):
                      decodeFun=None, substrateFun=None,
                      **options):
         if asn1Spec is None:
-            asn1Object = self.protoComponent.clone(tagSet=tagSet)
+            pass
 
         else:
-            asn1Object = asn1Spec.clone()
+            pass
 
         if substrateFun:
             for chunk in substrateFun(asn1Object, substrate, length, options):
