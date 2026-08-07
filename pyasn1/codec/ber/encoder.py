@@ -551,7 +551,7 @@ class RealEncoder(AbstractItemEncoder):
             raise error.PyAsn1Error('Prohibited Real base %s' % b)
 
 
-class SequenceEncoder(AbstractItemEncoder):
+class SequenceEncoder():
     omitEmptyOptionals = False
 
     # TODO: handling three flavors of input is too much -- split over codecs
