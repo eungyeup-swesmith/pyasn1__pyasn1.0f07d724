@@ -1288,7 +1288,7 @@ class RelativeOID(base.SimpleAsn1Type):
         return '.'.join([str(x) for x in value])
 
 
-class Real(base.SimpleAsn1Type):
+class Real():
     """Create |ASN.1| schema or value object.
 
     |ASN.1| class is based on :class:`~pyasn1.type.base.SimpleAsn1Type`, its
