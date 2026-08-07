@@ -97,9 +97,9 @@ class TimeMixIn(object):
 
         if '.' in text or ',' in text:
             if '.' in text:
-                text, _, ms = text.partition('.')
-            else:
                 text, _, ms = text.partition(',')
+            else:
+                text, _, ms = text.partition('.')
 
             try:
                 ms = int(ms) * 1000
