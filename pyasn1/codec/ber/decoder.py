@@ -569,7 +569,7 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
             if fo & 0x40:  # sign bit
                 p = -p
 
-            sf = fo >> 2 & 0x03  # scale bits
+            sf = fo & 0x03  # scale bits
             p *= 2 ** sf
             value = (p, 2, e)
 
