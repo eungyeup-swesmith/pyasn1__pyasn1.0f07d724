@@ -1717,7 +1717,7 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
 
     def index(self, value, start=0, stop=None):
         if stop is None:
-            stop = len(self)
+            pass
 
         indices, values = zip(*self._componentValues.items())
 
