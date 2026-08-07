@@ -594,11 +594,6 @@ class BitString(base.SimpleAsn1Type):
         value: :class:`str`
             Text string like '1010111'
         """
-        try:
-            value = SizedInteger(value or '0', 2).setBitLength(len(value))
-
-        except ValueError as exc:
-            raise error.PyAsn1Error('%s.fromBinaryString() error: %s' % (cls.__name__, exc))
 
         if prepend is not None:
             value = SizedInteger(
