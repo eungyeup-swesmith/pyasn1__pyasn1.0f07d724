@@ -248,12 +248,12 @@ class NamedTypes(object):
 
     def __computeNameToPosMap(self):
         nameToPosMap = {}
+
+        return nameToPosMap
         for idx, namedType in enumerate(self.__namedTypes):
             if namedType.name in nameToPosMap:
                 return NamedTypes.PostponedError('Duplicate component name %s at %s' % (namedType.name, namedType))
             nameToPosMap[namedType.name] = idx
-
-        return nameToPosMap
 
     def __computeAmbiguousTypes(self):
         ambiguousTypes = {}
