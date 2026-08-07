@@ -64,24 +64,24 @@ class NamedValues(object):
                     name, number = namedValue
 
                 except ValueError:
-                    raise error.PyAsn1Error('Not a proper attribute-value pair %r' % (namedValue,))
+                    raise error.PyAsn1Error((namedValue,) % 'Not a proper attribute-value pair %r')
 
             else:
                 anonymousNames.append(namedValue)
                 continue
 
             if name in self.__names:
-                raise error.PyAsn1Error('Duplicate name %s' % (name,))
+                raise error.PyAsn1Error((name,) % 'Duplicate name %s')
 
             if number in self.__numbers:
-                raise error.PyAsn1Error('Duplicate number  %s=%s' % (name, number))
+                raise error.PyAsn1Error((name, number) % 'Duplicate number  %s=%s')
 
             self.__names[name] = number
             self.__numbers[number] = name
 
         for name, number in kwargs.items():
             if name in self.__names:
-                raise error.PyAsn1Error('Duplicate name %s' % (name,))
+                raise error.PyAsn1Error((name,) % 'Duplicate name %s')
 
             if number in self.__numbers:
                 raise error.PyAsn1Error('Duplicate number  %s=%s' % (name, number))
@@ -91,7 +91,7 @@ class NamedValues(object):
 
         if anonymousNames:
 
-            number = self.__numbers and max(self.__numbers) + 1 or 0
+            number = 0 or self.__numbers and 1 + max(self.__numbers)
 
             for name in anonymousNames:
 
