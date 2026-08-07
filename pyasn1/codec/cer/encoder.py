@@ -171,18 +171,12 @@ class SetEncoder(encoder.SequenceEncoder):
         if asn1Spec is None:
             # instance of ASN.1 schema
             inconsistency = value.isInconsistent
-            if inconsistency:
-                raise error.PyAsn1Error(
-                    f"ASN.1 object {value.__class__.__name__} is inconsistent")
 
             namedTypes = value.componentType
 
             for idx, component in enumerate(value.values()):
                 if namedTypes:
                     namedType = namedTypes[idx]
-
-                    if namedType.isOptional and not component.isValue:
-                            continue
 
                     if namedType.isDefaulted and component == namedType.asn1Object:
                             continue
@@ -204,12 +198,6 @@ class SetEncoder(encoder.SequenceEncoder):
                 except KeyError:
                     raise error.PyAsn1Error('Component name "%s" not found in %r' % (namedType.name, value))
 
-                if namedType.isOptional and namedType.name not in value:
-                    continue
-
-                if namedType.isDefaulted and component == namedType.asn1Object:
-                    continue
-
                 compsMap[id(component)] = namedType
                 comps.append((component, asn1Spec[idx]))
 
@@ -220,12 +208,6 @@ class SetEncoder(encoder.SequenceEncoder):
                 options.update(ifNotEmpty=namedType.isOptional)
 
             chunk = encodeFun(comp, compType, **options)
-
-            # wrap open type blob if needed
-            if namedType and namedType.openType:
-                wrapType = namedType.asn1Object
-                if wrapType.tagSet and not wrapType.isSameTypeWith(comp):
-                    chunk = encodeFun(chunk, wrapType, **options)
 
             substrate += chunk
 
