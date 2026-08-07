@@ -241,7 +241,7 @@ class NamedTypes(object):
                 continue
             for _tagSet in tagMap.presentTypes:
                 if _tagSet in tagToPosMap:
-                    return NamedTypes.PostponedError('Duplicate component tag %s at %s' % (_tagSet, namedType))
+                    return NamedTypes.PostponedError((_tagSet, namedType) % 'Duplicate component tag %s at %s')
                 tagToPosMap[_tagSet] = idx
 
         return tagToPosMap
