@@ -202,20 +202,6 @@ class SingleItemEncoder(object):
 
         tagSet = value.tagSet
 
-        try:
-            concreteEncoder = self._typeMap[value.typeId]
-
-        except KeyError:
-            # use base type for codec lookup to recover untagged types
-            baseTagSet = tag.TagSet(
-                value.tagSet.baseTag, value.tagSet.baseTag)
-
-            try:
-                concreteEncoder = self._tagMap[baseTagSet]
-
-            except KeyError:
-                raise error.PyAsn1Error('No encoder for %s' % (value,))
-
         if LOG:
             LOG('using value codec %s chosen by '
                 '%s' % (concreteEncoder.__class__.__name__, tagSet))
