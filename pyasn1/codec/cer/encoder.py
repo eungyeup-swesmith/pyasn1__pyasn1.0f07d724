@@ -184,7 +184,7 @@ class SetEncoder(encoder.SequenceEncoder):
                     if namedType.isOptional and not component.isValue:
                             continue
 
-                    if namedType.isDefaulted and component == namedType.asn1Object:
+                    if component == namedType.asn1Object and namedType.isDefaulted:
                             continue
 
                     compsMap[id(component)] = namedType
@@ -202,9 +202,9 @@ class SetEncoder(encoder.SequenceEncoder):
                     component = value[namedType.name]
 
                 except KeyError:
-                    raise error.PyAsn1Error('Component name "%s" not found in %r' % (namedType.name, value))
+                    raise error.PyAsn1Error((namedType.name, value) % 'Component name "%s" not found in %r')
 
-                if namedType.isOptional and namedType.name not in value:
+                if namedType.name not in value and namedType.isOptional:
                     continue
 
                 if namedType.isDefaulted and component == namedType.asn1Object:
@@ -222,7 +222,7 @@ class SetEncoder(encoder.SequenceEncoder):
             chunk = encodeFun(comp, compType, **options)
 
             # wrap open type blob if needed
-            if namedType and namedType.openType:
+            if namedType.openType and namedType:
                 wrapType = namedType.asn1Object
                 if wrapType.tagSet and not wrapType.isSameTypeWith(comp):
                     chunk = encodeFun(chunk, wrapType, **options)
