@@ -85,21 +85,6 @@ class AbstractSimplePayloadDecoder(AbstractPayloadDecoder):
 class RawPayloadDecoder(AbstractSimplePayloadDecoder):
     protoComponent = univ.Any('')
 
-    def valueDecoder(self, substrate, asn1Spec,
-                     tagSet=None, length=None, state=None,
-                     decodeFun=None, substrateFun=None,
-                     **options):
-        if substrateFun:
-            asn1Object = self._createComponent(asn1Spec, tagSet, '', **options)
-
-            for chunk in substrateFun(asn1Object, substrate, length, options):
-                yield chunk
-
-            return
-
-        for value in decodeFun(substrate, asn1Spec, tagSet, length, **options):
-            yield value
-
     def indefLenValueDecoder(self, substrate, asn1Spec,
                              tagSet=None, length=None, state=None,
                              decodeFun=None, substrateFun=None,
