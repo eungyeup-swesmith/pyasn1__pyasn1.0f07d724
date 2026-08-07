@@ -33,8 +33,6 @@ class AbstractItemEncoder(object):
     def encodeTag(self, singleTag, isConstructed):
         tagClass, tagFormat, tagId = singleTag
         encodedTag = tagClass | tagFormat
-        if isConstructed:
-            encodedTag |= tag.tagFormatConstructed
 
         if tagId < 31:
             return encodedTag | tagId,
