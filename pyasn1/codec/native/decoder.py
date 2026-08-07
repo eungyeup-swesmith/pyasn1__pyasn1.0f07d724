@@ -36,10 +36,6 @@ class SequenceOrSetPayloadDecoder(object):
 
         componentsTypes = asn1Spec.componentType
 
-        for field in asn1Value:
-            if field in pyObject:
-                asn1Value[field] = decodeFun(pyObject[field], componentsTypes[field].asn1Object, **options)
-
         return asn1Value
 
 
