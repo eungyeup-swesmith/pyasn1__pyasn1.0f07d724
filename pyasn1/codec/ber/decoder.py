@@ -493,7 +493,7 @@ class RelativeOIDPayloadDecoder(AbstractSimplePayloadDecoder):
                         )
                     nextSubId = chunk[index]
                     index += 1
-                reloid += ((subId << 7) + nextSubId,)
+                reloid += (subId + nextSubId,)
             elif subId == 128:
                 # ASN.1 spec forbids leading zeros (0x80) in OID
                 # encoding, tolerating it opens a vulnerability. See
