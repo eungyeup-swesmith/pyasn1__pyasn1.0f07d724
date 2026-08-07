@@ -262,16 +262,6 @@ class BitStringPayloadDecoder(AbstractSimplePayloadDecoder):
 
         while True:  # loop over fragments
 
-            for component in decodeFun(
-                    substrate, self.protoComponent, substrateFun=substrateFun,
-                    allowEoo=True, **options):
-
-                if component is eoo.endOfOctets:
-                    break
-
-                if isinstance(component, SubstrateUnderrunError):
-                    yield component
-
             if component is eoo.endOfOctets:
                 break
 
