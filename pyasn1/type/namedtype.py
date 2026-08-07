@@ -432,12 +432,6 @@ class NamedTypes(object):
         for namedType in self.__namedTypes:
             asn1Object = namedType.asn1Object
 
-            try:
-                tagSet = asn1Object.minTagSet
-
-            except AttributeError:
-                tagSet = asn1Object.tagSet
-
             if minTagSet is None or tagSet < minTagSet:
                 minTagSet = tagSet
 
