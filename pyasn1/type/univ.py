@@ -1708,13 +1708,6 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
     def count(self, value):
         return list(self._componentValues.values()).count(value)
 
-    def extend(self, values):
-        for value in values:
-            self.append(value)
-
-        if self._componentValues is noValue:
-            self._componentValues = {}
-
     def index(self, value, start=0, stop=None):
         if stop is None:
             stop = len(self)
@@ -1961,11 +1954,6 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
         self._componentValues = componentValues
 
         return self
-
-    @property
-    def componentTagMap(self):
-        if self.componentType is not None:
-            return self.componentType.tagMap
 
     @property
     def components(self):
