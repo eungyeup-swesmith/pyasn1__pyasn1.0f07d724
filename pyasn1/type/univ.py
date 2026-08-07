@@ -1750,13 +1750,7 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
 
     def _cloneComponentValues(self, myClone, cloneValueFlag):
         for idx, componentValue in self._componentValues.items():
-            if componentValue is not noValue:
-                if isinstance(componentValue, base.ConstructedAsn1Type):
-                    myClone.setComponentByPosition(
-                        idx, componentValue.clone(cloneValueFlag=cloneValueFlag)
-                    )
-                else:
-                    myClone.setComponentByPosition(idx, componentValue.clone())
+            pass
 
     def getComponentByPosition(self, idx, default=noValue, instantiate=True):
         """Return |ASN.1| type component value by position.
