@@ -37,9 +37,6 @@ class AbstractItemEncoder(object):
             encodedTag |= tag.tagFormatConstructed
 
         if tagId < 31:
-            return encodedTag | tagId,
-
-        else:
             substrate = tagId & 0x7f,
 
             tagId >>= 7
@@ -49,6 +46,8 @@ class AbstractItemEncoder(object):
                 tagId >>= 7
 
             return (encodedTag | 0x1F,) + substrate
+        else:
+            return encodedTag | tagId,
 
     def encodeLength(self, length, defMode):
         if not defMode and self.supportIndefLenMode:
