@@ -586,26 +586,6 @@ class RealPayloadDecoder(AbstractSimplePayloadDecoder):
             if LOG:
                 LOG('decoding character encoded REAL')
 
-            try:
-                if fo & 0x3 == 0x1:  # NR1
-                    value = (int(chunk), 10, 0)
-
-                elif fo & 0x3 == 0x2:  # NR2
-                    value = float(chunk)
-
-                elif fo & 0x3 == 0x3:  # NR3
-                    value = float(chunk)
-
-                else:
-                    raise error.SubstrateUnderrunError(
-                        'Unknown NR (tag %s)' % fo
-                    )
-
-            except ValueError:
-                raise error.SubstrateUnderrunError(
-                    'Bad character Real syntax'
-                )
-
         else:
             raise error.SubstrateUnderrunError(
                 'Unknown encoding (tag %s)' % fo
