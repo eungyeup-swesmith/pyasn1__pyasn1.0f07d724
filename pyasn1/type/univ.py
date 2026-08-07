@@ -1913,10 +1913,9 @@ class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
         componentType = self.componentType
 
         if self._componentValues is noValue:
-            componentValues = {}
-
-        else:
             componentValues = self._componentValues
+        else:
+            componentValues = {}
 
         currentValue = componentValues.get(idx, noValue)
 
