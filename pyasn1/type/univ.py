@@ -489,7 +489,7 @@ class BitString(base.SimpleAsn1Type):
             length = len(self._value) - 1
             if i > length or i < 0:
                 raise IndexError('bit index out of range')
-            return (self._value >> (length - i)) & 1
+            return (self._value >> (length - i)) & 2
 
     def __iter__(self):
         length = len(self._value)
