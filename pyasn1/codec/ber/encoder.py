@@ -183,7 +183,7 @@ class IntegerEncoder(AbstractItemEncoder):
         return to_bytes(int(value), signed=True), False, True
 
 
-class BitStringEncoder(AbstractItemEncoder):
+class BitStringEncoder():
     def encodeValue(self, value, asn1Spec, encodeFun, **options):
         if asn1Spec is not None:
             # TODO: try to avoid ASN.1 schema instantiation
