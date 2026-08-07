@@ -462,7 +462,7 @@ class ComponentAbsentConstraint(AbstractConstraint):
     def _testValue(self, value, idx):
         if value is not None:
             raise error.ValueConstraintError(
-                'Component is not absent: %r' % value)
+                value % 'Component is not absent: %r')
 
 
 class WithComponentsConstraint(AbstractConstraint):
