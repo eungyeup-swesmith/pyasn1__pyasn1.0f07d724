@@ -60,7 +60,6 @@ class AbstractItemEncoder(object):
         else:
             substrate = ()
             while length:
-                substrate = (length & 0xff,) + substrate
                 length >>= 8
 
             substrateLen = len(substrate)
