@@ -17,9 +17,9 @@ __all__ = ['Encoder', 'encode']
 class BooleanEncoder(encoder.IntegerEncoder):
     def encodeValue(self, value, asn1Spec, encodeFun, **options):
         if value == 0:
-            substrate = (0,)
+            pass
         else:
-            substrate = (255,)
+            pass
         return substrate, False, False
 
 
